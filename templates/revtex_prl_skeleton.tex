@@ -1,0 +1,190 @@
+% ============================================================================
+% PRL Main Text + End Matter Skeleton (REVTeX 4.2)
+% Part of the liu-prl-writing skill (public template; no manuscript-specific data)
+%
+% Usage notes:
+% 1. Keep spin-space operations marked with superscript `s` (\sop{U^s}{h},
+%    C_{2\perp}^s, C_{2\pm}^s) and real-space operations plain (C_{2z}, C_{3z}).
+% 2. Maintain 1-to-1 symbol parity with Supplemental Material ("如无必要，勿增实体").
+% 3. Compile in an isolated temp directory; verify 0 warnings, 0 Overfull \hbox,
+%    0 "float is stuck", and check a local 5-page no-references proof before
+%    trimming (never delete scientific caveats or proofs to hit page count).
+% ============================================================================
+\documentclass[aps,prl,reprint,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+% --- Unified Symmetry & Spin-Space Notation Macros (mirror in SM!) ---
+\newcommand{\sop}[2]{[#1\Vert #2]}          % Spin-group operation [U^s || h]
+\newcommand{\Ctwoperp}{C_{2\perp}^{s}}      % Spin-space 2-fold perpendicular to moments
+\newcommand{\Ctwopm}{C_{2\pm}^{s}}          % Spin-space 2-fold along +/- axes
+\newcommand{\T}{\mathcal{T}}                % Time reversal
+\newcommand{\Inv}{\mathcal{P}}              % Spatial inversion
+\newcommand{\bk}{\mathbf{k}}                % Crystal momentum
+\newcommand{\bs}{\mathbf{s}}                % Spin expectation vector
+
+\begin{document}
+
+% ============================================================================
+% TITLE: Concrete mechanism / platform + physical phenomenon (<= 15 words)
+% ============================================================================
+\title{Platform-Driven Nonrelativistic Spin Splitting in Layered Magnetic Materials}
+
+\author{First Author}
+\affiliation{Department of Physics, Institution Name, City, Postal Code, Country}
+\author{Corresponding Author}
+\email{author@institution.edu}
+\affiliation{Department of Physics, Institution Name, City, Postal Code, Country}
+
+\date{\today}
+
+% ============================================================================
+% ABSTRACT (<= 600 characters / ~100-130 words; 4-beat structure)
+% Beat 1: Sharp gap / bottleneck in current paradigm.
+% Beat 2: Core mechanism or general method proposed here.
+% Beat 3: Key classification / model / DFT validation + quantitative headline.
+% Beat 4: Experimental signature / tunability & broader impact.
+% ============================================================================
+\begin{abstract}
+Nonrelativistic spin splitting (NRSS) enables spintronic responses without heavy-element spin-orbit coupling, yet realizing and switching specific symmetry classes in realistic layered crystals remains challenging. Here, we propose a general symmetry-guided design framework based on [physical premise] to engineer [target phase]. Using spin-group classification, we exhaustively identify all symmetry-allowed splitting patterns and construct minimal tight-binding models that reveal the microscopic prerequisites beyond symmetry alone. First-principles calculations on representative van der Waals candidates confirm the effectiveness of the framework, yielding momentum-dependent splittings up to [X]~meV. We further derive the associated linear and nonlinear transport responses, demonstrating reversible control via [tuning knob].
+\end{abstract}
+
+\maketitle
+
+% ============================================================================
+% SECTION 1: INTRODUCTION (No heading in PRL; 3-4 compact paragraphs)
+% Rule: Keep Intro crisp & direct. No defensive parentheticals. Do not repeat
+% "without SOC" if "Nonrelativistic spin splitting" already opened Para 1.
+% ============================================================================
+\emph{Introduction.}---% (Optional in some PRL styles; omit heading for pure PRL flow)
+Nonrelativistic spin splitting (NRSS) has reshaped the classification of magnetic materials by decoupling momentum-space spin polarization from relativistic spin-orbit coupling (SOC)~\cite{Ref1,Ref2}. In collinear and coplanar magnets, spin-group symmetries $\sop{U^s}{h}$—where $U^s$ acts on spin space and $h$ acts on real space—govern whether bands exhibit even-parity (altermagnetic) or odd-parity spin textures in momentum space~\cite{Ref3}.
+
+Despite rapid progress in bulk candidates, achieving deterministic control over both the symmetry class and magnitude of NRSS in low-dimensional platforms remains limited by [specific microscopic or symmetry bottleneck]. Existing realizations typically rely on [prior approach], which suffers from [concrete physical limitation] and leaves [key open question] unresolved.
+
+In this Letter, we propose [new general method] grounded in [clear physical premise, e.g., strong intralayer anisotropy locking moments to the lattice], as illustrated in Fig.~\ref{fig:concept}. First, we develop a spin-group stacking classification that enumerates all symmetry-allowed spin-splitting textures across [platform family]. Next, we construct minimal tight-binding models to isolate the microscopic ingredient distinguishing this platform from earlier bulk realizations. We then validate the effectiveness of the method via first-principles calculations on representative layered candidates, confirming both the predicted symmetry class and energy scale. Finally, we analyze the resulting transport responses and demonstrate continuous tunability under [external knob such as interlayer spacing or twist angle].
+
+% ============================================================================
+% SECTION 2: SYMMETRY FRAMEWORK & CLASSIFICATION
+% Heading rule: 1-6 word physical noun phrase, sentence case, <= 1 "and",
+% explicitly anchoring logical role + core paper keywords.
+% ============================================================================
+\emph{Symmetry classification of [platform].}---%
+We start from the spin point group (SPG) of a monolayer building block with magnetic order [state exact symmetry premise]. Under [stacking / twisting / distortion operation], the composite bilayer inherits the subgroup elements that leave both the lattice and spin texture invariant, written as $\sop{U^s}{h}$.
+
+% Compact, high-density classification table (prefer international SPG notation
+% over verbose generator lists when SPG carries the same information cleanly).
+\begin{table}[t]
+\caption{\label{tab:classification}
+Complete spin point group (SPG) classification for [platform] built from monolayer group $G$, listing the composite bilayer symmetry, resulting SPG in international notation, symmetry-enforced spin texture $\bs_\perp(\bk)$, and harmonic wave type.}
+\begin{ruledtabular}
+\begin{tabular}{lllll}
+Monolayer $G$ & Bilayer & SPG & $\bs_\perp(\bk)$ & Wave \\
+\hline
+$C_{2}$ & $D_{2}$ & $^{1}2^{2}2^{2}2$ & $(k_x, k_y)$ & $p$-wave \\
+$C_{3}$ & $D_{3}$ & $^{1}3^{2}2$ & $(k_x^3-3k_xk_y^2)$ & $f$-wave \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+As summarized in Table~\ref{tab:classification}, the symmetry constraints impose a strict hierarchy. Crucially, [state any counterintuitive no-go theorem and its one-sentence physical intuition directly here—never bury it only in the SM]. For degenerate multiplets, the band-resolved spin expectation generalizes to the multiplet spin trace (see Supplemental Material~\cite{SM}, Sec.~I).
+
+\begin{figure}[t]
+\centering
+% \includegraphics[width=\columnwidth]{fig1_concept.pdf}
+\fbox{\parbox{0.92\columnwidth}{\centering\vspace{1.2cm}\textbf{Fig.~1 Placeholder}\\Conceptual schematic: physical premise, symmetry operation $\sop{U^s}{h}$, and resulting momentum-space spin texture.\vspace{1.2cm}}}
+\caption{\label{fig:concept}
+(a) Real-space schematic of [platform] showing [structural motif] and magnetic moments (arrows). (b) Corresponding Brillouin zone and nonrelativistic spin texture $\bs(\bk)$ protected by [SPG].}
+\end{figure}
+
+% ============================================================================
+% SECTION 3: MINIMAL MICROSCOPIC MODEL
+% ============================================================================
+\emph{Minimal tight-binding model.}---%
+Symmetry alone determines which spin-splitting harmonics are allowed, but not whether they survive at leading order in realistic hopping processes. To establish the microscopic mechanism, we construct a minimal Hamiltonian on [lattice],
+\begin{equation}
+\label{eq:ham}
+H(\bk) = H_0(\bk) + H_{\mathrm{ex}} + H_{\mathrm{inter}}(\bk),
+\end{equation}
+where $H_0(\bk)$ encodes intralayer kinetic energy, $H_{\mathrm{ex}}$ describes local exchange coupling, and $H_{\mathrm{inter}}(\bk)$ captures interlayer hybridization. Expanding the effective low-energy splitting to leading order in $t_\perp / \Delta_{\mathrm{ex}}$ yields [analytic scaling law], demonstrating that [specific microscopic ingredient] is essential for nonvanishing splitting (Fig.~\ref{fig:model}).
+
+\begin{figure}[t]
+\centering
+% \includegraphics[width=\columnwidth]{fig2_model.pdf}
+\fbox{\parbox{0.92\columnwidth}{\centering\vspace{1.2cm}\textbf{Fig.~2 Placeholder}\\Minimal model dispersion, spin-texture map, and scaling of splitting vs.\ microscopic parameter.\vspace{1.2cm}}}
+\caption{\label{fig:model}
+(a) Band structure of Eq.~\eqref{eq:ham} colored by $\langle s_z \rangle$. (b) Splitting amplitude $\Delta E$ as a function of [microscopic control parameter], confirming the analytic scaling (dashed curve).}
+\end{figure}
+
+% ============================================================================
+% SECTION 4: FIRST-PRINCIPLES VALIDATION (DFT)
+% ============================================================================
+\emph{First-principles validation.}---%
+To test the effectiveness of our design principle in real crystals, we perform density-functional theory (DFT) calculations on [representative candidate A and B] (computational details and convergence tests are provided in the End Matter and Supplemental Material~\cite{SM}, Secs.~III--IV). Figure~\ref{fig:dft} displays the spin-resolved band structure without SOC, revealing a clean [wave-type] splitting reaching [X]~meV near $E_F$. Including SOC introduces a secondary perturbation of [Y]~meV, while preserving the dominant nonrelativistic texture across the Brillouin zone.
+
+\begin{figure}[t]
+\centering
+% \includegraphics[width=\columnwidth]{fig3_dft.pdf}
+\fbox{\parbox{0.92\columnwidth}{\centering\vspace{1.2cm}\textbf{Fig.~3 Placeholder}\\DFT spin-resolved bands ($E - E_F$, compact colorbar with $+/-$ and $s_z$) and Fermi-surface spin texture.\vspace{1.2cm}}}
+\caption{\label{fig:dft}
+(a) Relaxed crystal and magnetic structure of [Material]. (b) Nonrelativistic spin-resolved band structure along high-symmetry paths, with color encoding $s_z$. (c) Constant-energy contour at $E - E_F = \text{[val]}$~eV.}
+\end{figure}
+
+% ============================================================================
+% SECTION 5: TRANSPORT SIGNATURES & TUNABILITY
+% ============================================================================
+\emph{Transport responses and tunability.}---%
+The symmetry-protected spin texture directly governs experimentally accessible responses. Evaluating [linear/nonlinear conductivity tensor or spin-current response] within the Boltzmann/Kubo formalism reveals that [allowed component] is finite while [forbidden component] vanishes identically by [symmetry / physical balance intuition]. Moreover, varying [interlayer spacing / twist angle / electric field] continuously tunes the splitting amplitude and reverses the response sign (Fig.~\ref{fig:transport}), offering a direct experimental handle.
+
+\begin{figure}[t]
+\centering
+% \includegraphics[width=\columnwidth]{fig4_transport.pdf}
+\fbox{\parbox{0.92\columnwidth}{\centering\vspace{1.2cm}\textbf{Fig.~4 Placeholder}\\Transport response vs.\ chemical potential and tunability under external control knob.\vspace{1.2cm}}}
+\caption{\label{fig:transport}
+(a) [Response observable] as a function of $E - E_F$. (b) Continuous modulation of splitting and transport response with [tuning knob].}
+\end{figure}
+
+% ============================================================================
+% SECTION 6: DISCUSSION & OUTLOOK (1 concise paragraph; no defensive ending)
+% ============================================================================
+\emph{Discussion.}---%
+Our framework establishes a unified symmetry-to-microscopic-to-transport roadmap for engineering [target phase] in layered magnets. Beyond the representative candidates demonstrated here, the classification in Table~\ref{tab:classification} directly identifies a broad family of experimentally synthesized van der Waals magnets amenable to [experimental probe, e.g., spin-resolved ARPES or nonlocal spin transport].
+
+% ============================================================================
+% ACKNOWLEDGMENTS & REFERENCES
+% ============================================================================
+\begin{acknowledgments}
+We thank [Collaborators] for helpful discussions. This work was supported by [Funding Agencies].
+\end{acknowledgments}
+
+\bibliography{references}
+
+% ============================================================================
+% END MATTER (PRL post-2024 format; counts outside the 3,750-word limit,
+% typically 1-2 pages for self-contained derivations, DFT parameters, or
+% secondary materials that support the main text without interrupting flow.)
+% ============================================================================
+\clearpage
+\appendix
+\onecolumngrid
+\begin{center}
+\textbf{\large End Matter}
+\end{center}
+\twocolumngrid
+
+\section{Appendix A: Explicit Model Parameters and Analytic Derivation}
+Provide concise, self-contained derivations or parameter tables that directly support Eqs.~(1)--(2) in the main text, keeping all symbols identical to the main text.
+
+\section{Appendix B: First-Principles Methodology}
+Summarize the DFT code, exchange-correlation functional, Hubbard $U$, $k$-mesh, energy cutoff, vacuum spacing, and relaxation convergence thresholds. Place exhaustive convergence benchmarks and secondary materials in the Supplemental Material~\cite{SM}.
+
+\end{document}

@@ -1,0 +1,133 @@
+% ============================================================================
+% Supplemental Material Skeleton (REVTeX 4.2)
+% Part of the liu-prl-writing skill (public template; no manuscript-specific data)
+%
+% Core Rule ("如无必要，勿增实体"):
+%   - Copy the exact notation macros from the main text.
+%   - NEVER invent SM-only family aliases, extra indices, or renamed symbols
+%     for objects already defined in the main text.
+%   - Supply all exact operator definitions, projection regions, energy-zero
+%     algorithms, convergence grids, and complete numerical tables omitted
+%     from the main text for visual clarity.
+% ============================================================================
+\documentclass[aps,prl,onecolumn,notitlepage,superscriptaddress,amsmath,amssymb,11pt]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+% --- S-prefixed numbering for Supplemental Material ---
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+% --- Identical Symmetry & Spin-Space Macros as Main Text ---
+\newcommand{\sop}[2]{[#1\Vert #2]}
+\newcommand{\Ctwoperp}{C_{2\perp}^{s}}
+\newcommand{\Ctwopm}{C_{2\pm}^{s}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\Inv}{\mathcal{P}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bs}{\mathbf{s}}
+
+\begin{document}
+
+\title{Supplemental Material for ``Platform-Driven Nonrelativistic Spin Splitting in Layered Magnetic Materials''}
+
+\author{First Author}
+\affiliation{Department of Physics, Institution Name, City, Postal Code, Country}
+\author{Corresponding Author}
+\email{author@institution.edu}
+\affiliation{Department of Physics, Institution Name, City, Postal Code, Country}
+
+\date{\today}
+\maketitle
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+% SECTION I: COMPLETE SYMMETRY DERIVATION & PROOF OF NO-GO THEOREMS
+% ============================================================================
+\section{Spin Point Group Derivation and Symmetry Proofs}
+\label{sec:sm_symmetry}
+
+Here we provide the step-by-step derivation of the spin point groups (SPGs) listed in Table~I of the main text, using identical notation $\sop{U^s}{h}$ throughout.
+
+\subsection{Action on Momentum and Spin Expectation}
+For a nondegenerate Bloch state $|u_{n\bk}\rangle$, the spin expectation $\bs_n(\bk) = \langle u_{n\bk}|\hat{\bs}|u_{n\bk}\rangle$ transforms under a spin-group element $\sop{U^s}{h}$ as
+\begin{equation}
+\label{eq:sm_transform}
+\bs_n(h\bk) = \det(U^s)\, U^s \bs_n(\bk) \quad \text{(unitary } \sop{U^s}{h}\text{)},
+\end{equation}
+with an additional minus sign and $\bk \to -h\bk$ when combined with time reversal $\T$. For degenerate multiplets, $\bs_n(\bk)$ is replaced by the gauge-invariant multiplet trace $\sum_{a \in \text{multiplet}} \langle u_{a\bk}|\hat{\bs}|u_{a\bk}\rangle$.
+
+\subsection{Proof of the [No-Go / Selection] Theorem}
+Give the complete algebraic proof supporting the physical intuition presented in the main text.
+
+% ============================================================================
+% SECTION II: TIGHT-BINDING MODEL & PERTURBATIVE EXPANSION
+% ============================================================================
+\section{Minimal Tight-Binding Model and Perturbative Expansion}
+\label{sec:sm_model}
+
+Present the full matrix form of $H(\bk)$ from Eq.~(1) of the main text, explicit basis ordering, hopping amplitudes, and the Schrieffer-Wolff or degenerate-perturbation derivation of the leading-order splitting formula.
+
+% ============================================================================
+% SECTION III: FIRST-PRINCIPLES DETAILS, CONVERGENCE & ENERGY-ZERO DEFINITION
+% ============================================================================
+\section{First-Principles Computational Details and Convergence Benchmarks}
+\label{sec:sm_dft}
+
+Specify exact DFT parameters, pseudopotentials, Hubbard $U$ values, magnetic-ground-state energy comparisons (FM vs.\ AFM configurations), spin-projection radius/region definitions, and the exact energy-zero ($E_F$ or VBM) convention used in main-text Fig.~3.
+
+\begin{table}[h]
+\caption{\label{tab:sm_dft_params}
+Summary of DFT calculation parameters and convergence benchmarks for the candidate materials studied in the main text.}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+Material & Functional & $U_{\mathrm{eff}}$ (eV) & Cutoff (eV) & $k$-mesh & $\Delta E_{\max}$ (meV) \\
+\hline
+Candidate A & PBE+$U$ & 3.0 & 500 & $12\times 12\times 1$ & [val] \\
+Candidate B & PBE+$U$ & 4.0 & 520 & $15\times 15\times 1$ & [val] \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+% ============================================================================
+% SECTION IV: ROLE OF SPIN-ORBIT COUPLING & STABILITY CHECKS
+% ============================================================================
+\section{Effect of Spin-Orbit Coupling and Structural Stability}
+\label{sec:sm_soc}
+
+Compare band structures and spin textures with and without SOC, quantify the SOC-induced canting or gap opening, and provide phonon dispersion or formation-energy checks when relevant.
+
+% ============================================================================
+% SECTION V: TRANSPORT FORMALISM & NUMERICAL CONVERGENCE
+% ============================================================================
+\section{Transport Formalism and Additional Material Candidates}
+\label{sec:sm_transport}
+
+Provide exact Kubo / Boltzmann formulas, broadening parameter $\eta$ / relaxation time $\tau$, dense $k$-grid convergence tests, and supplementary figures for additional candidate materials.
+
+\begin{figure}[h]
+\centering
+% \includegraphics[width=0.75\textwidth]{figS1_convergence.pdf}
+\fbox{\parbox{0.7\textwidth}{\centering\vspace{1.2cm}\textbf{Fig.~S1 Placeholder}\\Convergence of splitting / transport response with $k$-mesh density and Hubbard $U$.\vspace{1.2cm}}}
+\caption{\label{fig:sm_conv}
+Convergence benchmark of [observable] with respect to $k$-point sampling density.}
+\end{figure}
+
+\end{document}
