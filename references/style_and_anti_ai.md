@@ -32,6 +32,7 @@
 | 简并多重态迹、局域基相位约定、非自洽检查边界 | **理论节末句 / End Matter / SM**（绝不塞在引言第一段！） | 引言写明快主结论：`this symmetry yields s_\perp(-\mathbf{k}) = -s_\perp(\mathbf{k})`；理论节补一句：`At degeneracies these statements concern the spin trace of the entire multiplet.` |
 | 网格灵敏度、邻带间距、Wannier 相关性 | **正文段中紧贴数值处**（不放段尾当泄气句） | 段中写：`yields (5.77, 3.60) \times 10^{-5}~\text{\AA}^{-1} on a 96^2 mesh (differing by 1.17\% from 48^2)`，段尾落回物理结论。 |
 | 特殊转角、正交磁轴例外、非谐项估算 | **理论节末一句点明 + SM 完整展开** | 正文用一句交代边界：`Special angles and orthogonal axes require a direct check of Eq. (1) [SM].` |
+| 微观规范自由度、已破缺操作的虚拟对比 | **微观细节归模型节/EM；死对称性反差归摘要/结语** | 堆叠群论节不提前塞“无跃迁时自旋可独立旋转”，已破缺的 $\mathcal{I}$ 不在理论段用 `would instead` 回引对比。 |
 
 ---
 

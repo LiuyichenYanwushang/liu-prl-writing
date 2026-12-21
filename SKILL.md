@@ -1,6 +1,6 @@
 ---
 name: liu-prl-writing
-description: 按刘一辰及合作者的凝聚态物理 PRL（Physical Review Letters）写作范式，深度规划、撰写、改写或审阅英文 Letter、End Matter、Supplemental Material、Cover Letter 与审稿回复时使用。内置 6 大 PRL 论文架构模板、逐节微模板（含方法驱动 5 步 In this Letter）、REVTeX 骨架、16 条真实改稿法则、去 AI 腔与去防御性写作指南及 7 维审稿人压力测试协议。强制“先写清物理推理与符号表，再写英文”，跨文档严守“如无必要，勿增实体”，绝不以压缩篇幅为目标删减论证或限定条件。
+description: 按刘一辰及合作者的凝聚态物理 PRL（Physical Review Letters）写作范式，深度规划、撰写、改写或审阅英文 Letter、End Matter、Supplemental Material、Cover Letter 与审稿回复时使用。内置 6 大 PRL 论文架构模板、逐节微模板（含方法驱动 5 步 In this Letter）、REVTeX 骨架、20 条真实改稿法则、去 AI 腔与去防御性写作指南及 7 维审稿人压力测试协议。强制“先写清物理推理与符号表，再写英文”，跨文档严守“如无必要，勿增实体”，绝不以压缩篇幅为目标删减论证或限定条件。
 ---
 
 # 凝聚态 PRL 深度写作与审稿协议（From Physical Premises to Testable Predictions）
@@ -25,7 +25,7 @@ description: 按刘一辰及合作者的凝聚态物理 PRL（Physical Review Le
 | 选择整篇论文架构 | `templates/archetypes.md` | **6 大 PRL 经典架构模板**、选型决策树、3750 词预算分配、主文/End Matter/SM 切分方案 |
 | 撰写或精修具体小节 | `templates/section_blueprints.md` | Abstract、3 段式 Intro、**方法驱动 5 步 `In this Letter`**、小标题定名法、对称/分类表、模型、材料、输运、结语、End Matter、SM、Cover Letter、审稿回复的**多种可选微模板与句式蓝图** |
 | 初始化 LaTeX 文件 | `templates/revtex_prl_skeleton.tex` & `templates/revtex_sm_skeleton.tex` | 即用型 REVTeX 4.2 PRL 正文（含 End Matter）与 SM 骨架（含统一 `\sop{U^s}{h}` 自旋上标宏与 `S1` 编号） |
-| 避免常见改稿返工 | `references/revision_lessons.md` | 从真实多轮修订中提炼的 **16 条核心改稿法则**（脱敏 Before → After → Why 对照） |
+| 避免常见改稿返工 | `references/revision_lessons.md` | 从真实多轮修订中提炼的 **20 条核心改稿法则**（脱敏 Before → After → Why 对照） |
 | 校准学术语感与去 AI 腔 | `references/style_and_anti_ai.md` | PRL 克制语感准则、**AI 腔黑名单与精准替换表**、去防御性写作规则、标点/时态/模态限定词规范 |
 | 交付前深度自检 | `references/deep_thinking_checklist.md` | **7 维审稿人压力测试核查表**、6 点句子逻辑审计、图件-SM 分工表、审稿人最尖锐 3 问 |
 | 查看公开范例依据 | `EVIDENCE.md` & `references.bib` | 公开样稿的论证结构观察表与多组原创改写对照练习 |
@@ -123,7 +123,7 @@ PRL 审稿人不仅看“对不对”，更看“有没有超越技术细节的�
    - 图号（`Fig. 1(a)`）紧跟对应的物理操作或观测事实出现，**绝不以“如图 X 所示”代替物理推导**。
 4. **理论推导与紧凑分类表纪律**：
    - **先前提，后操作**：涉及堆叠/转角/耦合前，先用一句交代核心能量尺度或几何前提（如强面内各向异性锁定层内磁矩随晶格旋转）。
-   - **先推导，再计数，最后引表**：必须先完整导出选择定则或判据，再报筛选后的具体数目，最后首次引用总结表；**绝不能用表格代替推导**。单次使用的判据留在调用处即可，不必提前塞入引言。
+   - **先剪枝、再推导，用具体算符写规则**：若核心构造（如一般转角）已破缺某类操作（如全部非真操作），在最前面直接剪枝，后续只对存活的具体算符写显式选择定则，**消灭一次性抽象占位符，绝不把已破缺的操作用虚拟语气拽回来作假设性对比**。并列情形的最低阶展开保持数学对称；把细碎的点群计数拆解留给表格与 SM，正文聚焦核心物理机制（如滑移破 $C_{2z}$），并直接引出总结表。
    - **高密度紧凑表设计**：当国际 SPG 记号已能干净承载全部信息时，优先使用高密度列（如 `Monolayer G | Bilayer | SPG | s_\perp(k) | Wave`）替代冗长的生成元列表；表外例外（如高阶项、简并多重态）另起句/段说明。
 5. **模型、材料与图件–SM 分工纪律**：
    - 模型段写清最小自由度、耦合项的对称来源、解析或显式劈裂公式，并做**至少一项物理对照**（关耦合/反转序参量/对比平庸正则化）以排除人为假象。
