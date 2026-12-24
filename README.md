@@ -8,8 +8,13 @@ A Chinese-language agent skill for deeply planning, drafting, revising, and refe
 
 - **强制先推理、后写句**：写英文前先建立“六步物理因果链”与“符号首次出现登记表”，用机制与证据驱动行文，拒绝用连接词掩盖跳步。
 - **6 大 PRL 架构模板 + 逐节微模板**：覆盖几何/堆叠平台、完备群论分类、朗道多铁耦合、概念新范式、微观判据+电学读出、Floquet/磁振子拓展 6 大范式，以及从 Abstract 到审稿回复的多种可选起笔与结构蓝图。
-- **真实改稿经验沉淀**：收录从多轮真实修订中脱敏提炼的 16 条改稿法则（Before → After → Why）与去 AI 腔替换词典。
+- **真实改稿经验沉淀**：收录从多轮真实修订中脱敏提炼的 30 条改稿法则（Before → After → Why）与去 AI 腔替换词典。
 - **7 维审稿人压力测试**：交付前系统核查物理前提、符号体系、分类计数、模型-材料边界、数值收敛、宣称强度与 REVTeX 版面。
+- **可复用绘图案例**：[Fig. 2 算符投影能带与等能线全着色](examples/fig2_projected_bands/README.md)、[Fig. 3 三维原子/键/磁矩渲染](examples/fig3_3d_moment_atoms/README.md) 和 [Fig. 2/3 紧凑化正例](examples/fig2_fig3_compaction/README.md)，均含源码与预览。
+- **图件排版反面案例**：[Fig. 4 四面板排版反复返工](references/fig4_layout_negative_case.md)，记录页面留白、紧裁剪、倍率位置、行距和纵横比的完整检查清单。
+- **计算细节披露边界**：[SM 的 DFT/Wannier90 最小披露](references/computational_details_rule.md)，主文零计算细节，SM 仅保留 E_cut、k-mesh、PAW-PBE、指定原子 U；Wannier90 仅软件+引用。
+- **行间公式反面案例**：[Eq. (5) 过度展示行间公式](references/equation_display_negative_case.md)，Eq. (4) 可单栏行间，Eq. (5) 应 inline。
+- **每次绘图强制自我反思**：[图件生成自检协议](references/figure_selfcheck_protocol.md)，14 项逐条核对、必须拒绝手工裁剪旧 PDF，并强制 PASS/FAIL 交付摘要。
 
 ## 目录结构
 
@@ -24,10 +29,19 @@ liu-prl-writing/
 │   ├── section_blueprints.md         # 逐节微模板（Abstract/Intro/Symmetry/Model/Materials/EM/SM/Cover Letter/Reply）
 │   ├── revtex_prl_skeleton.tex       # 即用型 REVTeX 4.2 PRL 正文 + End Matter 骨架
 │   └── revtex_sm_skeleton.tex        # 即用型 Supplemental Material 骨架
-└── references/
-    ├── revision_lessons.md           # 16 条真实改稿法则（脱敏 Before → After → Why）
-    ├── deep_thinking_checklist.md    # 7 维审稿人压力测试与交付前核查表
-    └── style_and_anti_ai.md          # PRL 克制语感指南与 AI 腔黑名单替换表
+├── references/
+│   ├── revision_lessons.md           # 29 条真实改稿法则（脱敏 Before → After → Why）
+│   ├── figure_layout_lessons.md      # Fig. 2/3 图件源、尺度、方向与空白失败复盘
+│   ├── fig4_layout_negative_case.md  # Fig. 4 2×2 构图反复返工的反面案例与强制复查清单
+│   ├── equation_display_negative_case.md # Eq. (5) 应 inline 的行间公式反面案例
+│   ├── computational_details_rule.md # 主文零计算细节与 SM 最小披露边界
+│   ├── figure_selfcheck_protocol.md  # 每次绘图强制逐条自我反思与 14 项核对
+│   ├── deep_thinking_checklist.md    # 7 维审稿人压力测试与交付前核查表
+│   └── style_and_anti_ai.md          # PRL 克制语感指南与 AI 腔黑名单替换表
+└── examples/
+    ├── fig2_projected_bands/         # ⟨O⟩ 全着色、节点竖线与重叠分组（Python 源码 + 预览）
+    ├── fig3_3d_moment_atoms/         # 3D 球棍+磁矩箭头案例（Python/Rust 源码 + 预览）
+    └── fig2_fig3_compaction/         # 2026-12-24 已验收的紧凑化代码、量测与 before/after 图
 ```
 
 ## 安装到 DSH / 本地智能体

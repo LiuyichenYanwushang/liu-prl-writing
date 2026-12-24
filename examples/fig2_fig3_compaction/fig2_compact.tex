@@ -1,0 +1,15 @@
+\documentclass[tikz,border=0pt]{standalone}
+\usepackage{mathptmx}
+\pdfinfoomitdate=1\pdftrailerid{}\pdfsuppressptexinfo=15
+\graphicspath{{/mnt/e/vasp计算结果/altermagnetic/twist_odd_parity/fig2_nodes_Ghc44K3M/isolated/}}
+\begin{document}
+\begin{tikzpicture}[x=1bp,y=1bp,inner sep=0pt,outer sep=0pt,font=\fontsize{10bp}{12bp}\selectfont]
+\path[use as bounding box](0,0) rectangle (245,295);
+\node[anchor=south west] at(0,0){\includegraphics{central_2x2.pdf}};
+\node at(65,245){\includegraphics[height=96bp]{fig2a_structure_3d_v2.pdf}};
+\node at(179,245){\includegraphics[height=96bp]{fig2e_structure_3d_v2.pdf}};
+\foreach \y/\l/\r in {286/a/b,188/c/d,82/e/f}{
+\node[anchor=base west]at(2,\y){(\l)};
+\node[anchor=base west]at(114,\y){(\r)};}
+\end{tikzpicture}
+\end{document}
